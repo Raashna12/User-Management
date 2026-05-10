@@ -1,7 +1,18 @@
 <p>Users List</p>
 
+<form [formGroup]="form" (ngSubmit)="addUser()">
+    <input placeholder="Name" formControlName="name">
+    <p *ngIf="form.get('name')?.invalid && form.get('name')?.touched">Name is required</p>
+
+    <input placeholder="Email" formControlName="email">
+    <p *ngIf="form.get('email')?.invalid && form.get('email')?.touched">Valid email required</p>
+
+    <button type="submit" [disabled]="form.invalid">Add User</button>
+</form>
+<hr>
 <ul>
-    <li *ngFor="let user of users">
+    <li *ngFor="let user of users; let i= index">
         {{user.name}} - {{ user.email}}
+        <button (click)="deleteUser(i)">Delete</button>
     </li>
 </ul>
